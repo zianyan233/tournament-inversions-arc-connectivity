@@ -1,0 +1,24 @@
+{
+  "title": "Odd-size inversions and arc connectivity in tournaments",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "status": "preprint",
+  "date": "2026-12-15",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "MFCS 2026 · Hörsch–Picasarri-Arrieta, §3, Question 17",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.52/LIPIcs.MFCS.2026.52.html#Thmtheorem17"
+    }
+  ],
+  "abstract": "A six-vertex tournament answers Question 17 affirmatively: its underlying minimum cut is five and there is no 2-obstruction, but triple inversions cannot make it 2-arc-strong. The paper also proves an exact score-parity criterion at order 2k+2 and a threshold at 2k+3 for odd-size inversions within the class of tournaments.",
+  "verification": "Lean 4.33.1 checks the six-vertex existential answer. The more general tournament-order theorem has a mathematical proof, not an end-to-end Lean verification.",
+  "aiDisclosure": "AI assisted research, drafting, formalization and independent internal verification; this is not external peer review."
+}

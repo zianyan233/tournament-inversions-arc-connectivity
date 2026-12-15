@@ -1,6 +1,0 @@
-ℹ [769/770] Built TripleInversions (1.6s)
-info: TripleInversions.lean:187:0: 'TripleInversions.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TripleInversions.lean:188:0: 'TripleInversions.no_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TripleInversions.lean:189:0: 'TripleInversions.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TripleInversions.lean:190:0: 'TripleInversions.question17' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (770 jobs).

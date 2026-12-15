@@ -1,22 +1,43 @@
-STATUS: SOLVED
+# Scope and reproduction
 
-Hörsch and Picasarri-Arrieta, [MFCS 2026, §3, Question 17](https://doi.org/10.4230/LIPIcs.MFCS.2026.52), also [arXiv:2604.22584v3, §8, Question 8.1](https://arxiv.org/pdf/2604.22584v3#page=48).
+Theorem 1 answers [MFCS 2026 Question 17](https://doi.org/10.4230/LIPIcs.MFCS.2026.52) affirmatively. Theorem 2 is a separate generalization for odd inversion sizes in tournaments. Only Theorem 1 is formalized.
 
-**Yes.** With p = 3, k = 2 and n = 6, add a source to a regular tournament on five vertices. The underlying minimum cut is 5, ruling out any tight part of a 2-obstruction. Inverting triples preserves the odd outdegree count of one. Every 2-arc-strong tournament of order six has three odd outdegrees.
+## Exact enumeration
 
-Suggested repository slug is **tournament-inversions-arc-connectivity**.
+From the root of a fresh checkout, use Python 3.10 or newer with the standard library:
 
-## Verification
+```sh
+python3 verification/verify.py
+```
 
-Run from the repository root with Bash, Python 3.10+ and elan.
+Compare the output with [the reference log](verification/verify.log). The check enumerates all 62 nonempty proper shores of the starting tournament. The 20 exact-size triple moves have rank 10 over the field of two elements. The resulting orbit consists of 1,024 orientations and is closed under all 20,480 move applications. No orientation in it is 2-arc-strong.
 
-~~~sh
-python3 verification/verify.py | diff -u verification/verify.log -
-(cd lean && ./locked.sh lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Fintype.Fin)
-bash lean/audit.sh
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
-~~~
+## Formal proof
 
-The [locked Lake build](lean/build.log) passed under Lean 4.33.1 with Mathlib v4.33.1. Zero errors, warnings or proof placeholders. The four axiom reports for invariant, no_tight, impossible and question17 each list exactly propext, Classical.choice and Quot.sound. The final theorem proves the full existential answer over six vertices, quantifying over all finite inversion sequences. The paper's general tournament extension has a separate mathematical proof and independent [AI referee review](REVIEW.md). The extension is outside the Lean and Python checks.
+Use Git, elan and the checked-in [Lean 4.33.1 toolchain](lean/lean-toolchain) and [Mathlib manifest](lean/lake-manifest.json). The pinned Mathlib revision is `0df444a360eaa60ab8c11dca51a86af692955474`.
 
-The [exact Python check](verification/verify.log) verifies 62 nontrivial shores, 1,024 reachable orientations and closure under 20,480 transitions. None of the orientations is 2-arc-strong. See [TARGET.md](TARGET.md) for the search record through 15 December 2026. No prior solution surfaced in the sources checked. This is an independent AI-assisted preprint.
+```sh
+(cd lean && lake exe cache get)
+bash lean/verify.sh
+```
+
+The verification script rebuilds the source in a scratch directory and checks the four reports from the separate audit module. The [proof](lean/TripleInversions.lean) uses a six-element vertex type. Its final theorem quantifies over every finite sequence of legal moves, including the empty sequence.
+
+| Declaration in `TripleInversions` | What it checks |
+|:--|:--|
+| `invariant` | Every odd-size inversion preserves each outdegree modulo two. |
+| `no_tight` | Every nontrivial underlying cut has at least five edges. |
+| `impossible` | No reachable orientation of the witness is 2-arc-strong. |
+| `question17` | All hypotheses and the conclusion of the existential question hold together. |
+
+The [reference build](lean/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound` for the four declarations. These reports do not cover Theorem 2.
+
+## Paper
+
+With a LaTeX installation containing the packages used by [the source](paper/main.tex), run from the repository root:
+
+```sh
+cd paper
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+```

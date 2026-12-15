@@ -1,0 +1,4 @@
+'TripleInversions.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleInversions.no_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleInversions.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleInversions.question17' depends on axioms: [propext, Classical.choice, Quot.sound]

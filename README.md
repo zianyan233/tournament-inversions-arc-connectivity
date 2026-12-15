@@ -1,45 +1,36 @@
 # Odd-size inversions and arc connectivity in tournaments
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](lean/TripleInversions.lean#L173) · [Exact check](verification/verify.py) · [Referee report](REVIEW.md)
+**Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent preprint
 
-**Yuanhongde Wang** · [zianyan233](https://github.com/zianyan233) · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · Independent preprint
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/TripleInversions.lean) · [Exact check](verification/verify.py) · [Reproduction](STATUS.md) · [Citation](CITATION.cff)
 
-**Yes, six vertices suffice.** A tournament can have underlying minimum cut five and no 2-obstruction while every sequence of triple inversions fails to make it 2-arc-strong.
+**Six vertices suffice.** There is a tournament with underlying minimum cut five and no 2-obstruction that cannot be made 2-arc-strong by any finite sequence of triple inversions.
 
-## Source question
+## Problem source
 
-Florian Hörsch and Lucas Picasarri-Arrieta, *Increasing Arc-Connectivity by Bounded- and Fixed-Size Inversions*, [MFCS 2026, §3, Question 17](https://doi.org/10.4230/LIPIcs.MFCS.2026.52). The full version retains the question as [Question 8.1 on page 48](https://arxiv.org/pdf/2604.22584v3#page=48). See [TARGET.md](TARGET.md) for the exact wording, definitions and search history.
+Florian Hörsch and Lucas Picasarri-Arrieta, *Increasing Arc-Connectivity by Bounded- and Fixed-Size Inversions*, [MFCS 2026, §3, Question 17](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.52/LIPIcs.MFCS.2026.52.html#Thmtheorem17). The same question appears in the [full version, §8, Question 8.1](https://arxiv.org/pdf/2604.22584v3#page=48).
 
-## Why the example works
+The question asks whether the stated conditions can fail to guarantee success for **some** legal choice of parameters. The example below answers yes with inversion size $p=3$, required arc connectivity $k=2$ and order $n=6$. See [definitions and scope](TARGET.md).
 
-Put five vertices around a circle, each pointing to its next two clockwise neighbours. Add a sixth pointing to all five. Every underlying cut has at least five edges, so no part can meet the required cut size four in a 2-obstruction.
+## The example
 
-| Outdegrees | Source | Other five vertices | Sum |
-| --- | ---: | --- | ---: |
-| Initial | 5 | 2, 2, 2, 2, 2 | 15 |
-| Forced by parity and 2-arc-connectivity | 3 | 2, 2, 2, 2, 2 | 13 |
+Place five vertices on a circle. Each points to its next two clockwise neighbours. Add a sixth vertex pointing to all five. Every nontrivial cut of the underlying complete graph has at least five edges. A 2-obstruction would require a cut of size four.
 
-Inverting a triple preserves every outdegree modulo two. A 2-arc-strong tournament on six vertices needs each outdegree between two and three. The forced sum contradicts the presence of 15 arcs. The parity invariant also appears in [Bang-Jensen et al., WG 2026](https://doi.org/10.4230/LIPIcs.WG.2026.7) for acyclicity.
+Reversing a triple preserves the parity of every outdegree. In a 2-arc-strong tournament, every vertex needs at least two incoming and two outgoing arcs. On six vertices the only possible outdegrees are therefore two and three.
 
-For odd inversion size **p ≥ 3** with **n ≥ p + 2**, Theorem 2 of the paper gives more. At **n = 2k + 2** a tournament can be made k-arc-strong exactly when it has **k + 1** odd outdegrees. At **n ≥ 2k + 3** every tournament can be made k-arc-strong. The optimal bound for arbitrary digraphs remains undetermined here.
+| | Sixth vertex | Other five | Total |
+|:--|--:|:--|--:|
+| Initial outdegrees | 5 | 2, 2, 2, 2, 2 | 15 |
+| Forced by parity and the degree bounds | 3 | 2, 2, 2, 2, 2 | 13 |
 
-## Reproduce the checks
+The sum must equal the number of arcs, which remains 15. This rules out every finite sequence of triple inversions.
 
-Use Bash, Python 3.10 or newer, Git and elan. The [manifest](lean/lake-manifest.json) pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474` for Lean 4.33.1. Run from the root.
+## How far the argument extends
 
-```sh
-python3 verification/verify.py | diff -u verification/verify.log -
-(cd lean && ./locked.sh lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Fintype.Fin)
-bash lean/audit.sh
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
-```
+Theorem 2 concerns **tournaments** with $k\ge1$, odd $p\ge3$ and $n\ge p+2$. At $n=2k+2$, feasibility is equivalent to having exactly $k+1$ odd outdegrees. At $n\ge2k+3$, every such tournament is feasible. For each $k\ge2$ this order bound is sharp even at $p=3$. The optimal order bound for arbitrary digraphs is not determined here.
 
-The cache command speeds up a fresh setup. The [wrapper](lean/locked.sh) serializes builds with the shared WSL lock. The [audit](lean/audit.sh) checks four axiom reports and refreshes [build.log](lean/build.log) on success.
+The Lean proof and exact Python check address Theorem 1, the complete existential answer. Theorem 2 has a [written proof](paper/main.pdf) only. The parity invariant is known from the [work of Bang-Jensen et al.](https://doi.org/10.4230/LIPIcs.WG.2026.7).
 
-* **Lean** proves the existential answer in Theorem 1, including the cut bound, absence of a 2-obstruction and infeasibility for every finite sequence. The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
-* **Python** independently represents inversions as bit masks on 15 unordered pairs. It row-reduces the 20 generators over the two-element field and checks every reachable orientation against the directed cut condition. The [log](verification/verify.log) records 1,024 orientations and 20,480 transitions.
-* **Theorem 2** is proved in the paper and covered by the [independent AI review](REVIEW.md). Lean and Python cover the six-vertex answer.
+AI assisted the research, writing, formalization and [proof review](REVIEW.md). This preprint has not been peer reviewed. MFCS is the source of the question.
 
-AI assisted the mathematical development, writing, formalization and verification. This independent preprint has no claim of peer review or publication at the source venue.
-
-[Status](STATUS.md) · [Proof notes](NOTES.md) · [MIT licence](LICENSE) · [Citation](CITATION.cff)
+[Proof notes](NOTES.md) · [MIT licence](LICENSE)

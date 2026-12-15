@@ -1,10 +1,14 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Fin
+module
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Fin
 
 /-!
 MFCS 2026, Question 17. Natural entries count arcs. The tournament identity
 forces the diagonal to vanish and gives one arc on each unordered pair.
 -/
+@[expose] public section
+
 namespace TripleInversions
 open Finset
 
@@ -184,9 +188,5 @@ theorem question17 :
     have := no_tight witness_tournament A hs
     omega
 
-#print axioms invariant
-#print axioms no_tight
-#print axioms impossible
-#print axioms question17
 
 end TripleInversions
