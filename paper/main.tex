@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{18,66,88}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Odd-size inversions and arc connectivity in tournaments},pdfauthor={Yuanhongde Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\out}{d^+}
+\newcommand{\inn}{d^-}
+\newcommand{\score}{\sigma}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Odd-size inversions and arc connectivity\\[3pt] in tournaments\par}
+\medskip
+{\large Yuanhongde Wang}\\[3pt]
+{\small Independent preprint \quad 15 December 2026}
+\end{center}
+
+\begin{abstract}
+A source joined to a regular tournament on five vertices answers Question~17
+of H\"orsch and Picasarri-Arrieta (MFCS 2026) affirmatively. Its underlying
+minimum cut exceeds four, yet no sequence of triple inversions makes it
+2-arc-strong. More generally, for odd $p\ge3$ and $n\ge p+2$ we give an
+exact score criterion at $n=2k+2$ and prove that every tournament of order
+$n\ge2k+3$ can be made $k$-arc-strong. The six-vertex answer is formalized
+in Lean~4.
+\end{abstract}
+
+\section{A six-vertex answer}
+An inversion reverses every arc with both ends in a chosen set. We consider
+arbitrarily many inversions of sets of exactly $p$ vertices. A digraph is
+$k$-arc-strong if every nonempty proper vertex set has at least $k$ arcs
+leaving it. Indeed, deleting fewer than $k$ arcs then leaves a way out of
+every such set, so the set reachable from each starting vertex is the whole
+graph. Conversely, deleting a smaller outgoing cut destroys strong connectivity.
+
+For odd $p\ge3$ and $n\ge\max\{p+2,4k+2\}$, H\"orsch and
+Picasarri-Arrieta~\cite[Theorem 5]{HP} characterize feasibility by
+$2k$-edge-connectivity of the underlying graph and the absence of a
+\emph{$k$-obstruction}. Such an obstruction requires a partition into
+nonempty parts $X_1,\ldots,X_r,Y$. Writing $X=\bigcup_i X_i$, each $X_i$
+must have exactly $2k$ underlying edges leaving it, each pair across $X,Y$
+must have exactly one edge, and $\out(X)-|X||Y|/2$ must be an odd integer.
+Question~17 asks whether feasibility can fail with just $n\ge p+2$,
+$2k$-edge-connectivity, and either even $p$ or absence of a $k$-obstruction.
+
+\begin{theorem}\label{thm:main}
+Yes. For $(p,k,n)=(3,2,6)$ such a tournament exists.
+\end{theorem}
+\begin{proof}
+On $\Z/5\Z$ direct arcs from each $i$ to $i+1$ and $i+2$. Add a vertex
+pointing to all five. Each nontrivial cut of $K_6$ has size $s(6-s)\ge5$,
+where $s$ is the size of one side. This proves 4-edge-connectivity and
+excludes every possible part $X_i$ of a 2-obstruction.
+
+The score of a vertex is its outdegree. As in the parity invariant
+of Bang-Jensen et al.~\cite{BJ}, an inversion on odd $p$ preserves every
+score modulo two. A selected vertex exchanges $a$ internal wins for
+$p-1-a$, and no other wins change for that vertex. Outside vertices
+retain their scores.
+
+Our scores are $(5,2,2,2,2,2)$. In a 2-arc-strong tournament on six
+vertices, each vertex needs at least two arcs in each direction. Every
+score is therefore 2 or 3. Parity forces $(3,2,2,2,2,2)$, whose sum is
+13. The 15 arcs must contribute 15 wins, a contradiction.
+\end{proof}
+
+\newpage
+\section{The order threshold for tournaments}
+
+\begin{theorem}\label{thm:threshold}
+Let $k\ge1$, let $p\ge3$ be odd and let $T$ be a tournament of order
+$n\ge p+2$.
+\begin{enumerate}
+\item If $n=2k+2$, inversions of size exactly $p$ can make $T$
+$k$-arc-strong if and only if exactly $k+1$ vertices have odd scores.
+\item If $n\ge2k+3$, such inversions can always make $T$ $k$-arc-strong.
+\end{enumerate}
+\end{theorem}
+
+In particular, for every $k\ge2$ the order bound in the second assertion
+is sharp even for $p=3$. Add a source to a regular tournament of order
+$2k+1$. Its scores are $2k+1$ once and $k$ otherwise, giving either
+one or $2k+2$ odd scores. Again every underlying cut has size at least
+$2k+1$. This family leaves the optimal order bound for general digraphs
+undetermined.
+
+\subsection*{Choosing a reachable target}
+We recall the part of the tournament inversion space needed here.
+Bang-Jensen et al.~\cite[full version, \S3]{BJ} study this space for
+acyclicity. We include the elementary argument to make explicit why a
+possible restriction on the parity of the number of reversed arcs does
+not affect our objective.
+
+\begin{lemma}\label{lem:reach}
+Suppose a $k$-arc-strong tournament $U$ on the same vertices has the same
+score parity as $T$ at every vertex. Under the hypotheses of
+Theorem~\ref{thm:threshold}, some $k$-arc-strong tournament is reachable
+from $T$.
+\end{lemma}
+\begin{proof}
+Take the unordered pairs on which $T$ and $U$ disagree. The resulting
+graph has even degrees since each disagreement toggles the parity at
+each endpoint. If the number of pairs is odd, change the target $U$ by
+reversing a directed triangle. Such a triangle exists since $U$ is strong.
+A shortest directed cycle of length at least four would have a chord
+between its first and third vertices, giving a shorter cycle in either
+orientation. Reversing the triangle toggles the parity of the number of
+disagreements and preserves each score $\score(v)$. Every outgoing cut
+size is therefore preserved, by the identity
+\begin{equation}\label{eq:cut}
+ \out(S)=\sum_{v\in S}\score(v)-\binom{|S|}{2}.
+\end{equation}
+This step chooses a target and requires no legal triangle move.
+
+It remains to realize any even-degree graph with an even number of
+edges as a symmetric difference of $p$-cliques. First, every four-cycle
+can be realized. Fix $p-2$ vertices off the cycle, possible since
+$n\ge p+2$. To this fixed set add the two ends of each cycle edge in
+turn. Among the four cliques, every edge within the fixed set occurs
+four times and each edge from it to the cycle twice. The cycle remains.
+
+Fix a root. For each edge off the root in the disagreement graph,
+take the triangle it forms with the root. Adding these triangles by
+symmetric difference leaves an even-degree star, hence no edges.
+The number of triangles was even because the graph has an even edge count and
+each triangle has three edges. Pair them arbitrarily. Between any two
+triples one can pass by replacing one vertex at a time, inserting a
+missing vertex of the destination at each step. Consecutive triangles
+differ by a four-cycle. These differences telescope to the difference
+of the pair, proving the claim. Inverting each resulting $p$-clique
+once per occurrence now produces the chosen target.
+\end{proof}
+
+\newpage
+\subsection*{Constructing the scores}
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+If both degrees of every vertex are at least $h$, then a shore of size
+$s$ has at least $sh-\binom{s}{2}$ arcs in each direction by
+\eqref{eq:cut} and its indegree analogue. This is at least $h$ whenever
+$1\le s\le2h$, since the excess is $(s-1)(2h-s)/2$. We always examine
+the smaller shore. For a regular tournament on $2m+1$ vertices, use
+the cyclic orientation with forward distances $1,\ldots,m$.
+
+\smallskip\noindent
+\textbf{Order $2k+2$.}
+Each score in a feasible target lies between $k$ and $k+1$. Their
+average is $k+\tfrac12$, so exactly $k+1$ scores are odd. This is
+necessary by the parity invariant. Conversely, deleting one vertex
+from the regular tournament of order $2k+3$ leaves $k+1$ scores of
+each kind. Relabel to match the prescribed parities. Both degrees are
+at least $k$ and $s\le k+1\le2k$, so Lemma~\ref{lem:reach} applies.
+
+\smallskip\noindent
+\textbf{Odd order $2m+1\ge2k+3$.}
+In the regular tournament pair up vertices whose score parities differ
+from those of $T$. Their number is even because the score sums coincide.
+Reverse the edge within each pair to define a target with matching
+parities. Both degrees are at least $m-1\ge k$, and $s\le m\le2(m-1)$.
+
+\smallskip\noindent
+\textbf{Even order $2m\ge2k+3$.}
+Delete a vertex from the regular tournament on $2m+1$ vertices.
+There are $m$ scores each of $m-1$ and $m$, hence $m$ odd scores.
+If $T$ has $b$ odd scores then $b\equiv m\pmod2$ because the total
+is $m(2m-1)$. Choose $|b-m|\le m$ vertices from the parity class
+in surplus, pair them and reverse the edge in each pair. This gives
+$b$ odd scores. Relabel to match $T$ vertex by vertex.
+
+Both degrees are at least $m-2\ge k$. For $m\ge4$ we have
+$s\le m\le2(m-2)$. If $m=3$, then $k=1$ and $b\in\{1,3,5\}$.
+At most one edge was reversed. In each direction at most one vertex
+has degree below two, and that degree is at least one. A triple thus
+has at least $1+2+2-3=2$ arcs each way. Smaller shores satisfy the
+bound with $h=1$. In both larger-order cases Lemma~\ref{lem:reach}
+now gives the required sequence.
+\end{proof}
+
+\paragraph{Verification and assistance.}
+The formal proof of Theorem~\ref{thm:main} uses Lean~4.33.1
+and Mathlib. Its final declaration is \texttt{TripleInversions.question17}.
+A separate exact Python check
+tests all 1,024 reachable tournaments. Theorem~\ref{thm:threshold} has
+a mathematical proof only. AI assisted the research, writing,
+formalization and independent proof review.
+
+\begin{thebibliography}{9}\small
+\bibitem{BJ} J.~Bang-Jensen, F.~Havet, F.~H\"orsch, C.~Rambaud,
+A.~Reinald and C.~Silva.
+Making an oriented graph acyclic using inversions of bounded or prescribed size.
+\emph{WG 2026}, LIPIcs 376, 7:1--7:15.
+\href{https://doi.org/10.4230/LIPIcs.WG.2026.7}{doi:10.4230/LIPIcs.WG.2026.7}.
+\href{https://arxiv.org/abs/2511.22562}{arXiv:2511.22562}.
+\bibitem{HP} F.~H\"orsch and L.~Picasarri-Arrieta.
+Increasing arc-connectivity by bounded- and fixed-size inversions.
+\emph{MFCS 2026}, LIPIcs 386, 52:1--52:13, \S3, Question~17.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.52}{doi:10.4230/LIPIcs.MFCS.2026.52}.
+\href{https://arxiv.org/abs/2604.22584v3}{arXiv:2604.22584v3}, Question~8.1.
+\end{thebibliography}
+\end{document}

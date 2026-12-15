@@ -1,0 +1,7 @@
+n=6 k=2 p=3 scores=(2, 2, 2, 2, 2, 5)
+underlying cuts=62 minimum=5 tight=0
+moves=20 rank=10 reachable=1024
+closed transitions=20480 parity violations=0
+reachable 2-arc-strong orientations=0
+forced scores=(2, 2, 2, 2, 2, 3) total=13 arcs=15
+PASS

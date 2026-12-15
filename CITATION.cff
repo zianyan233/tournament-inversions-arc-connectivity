@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the result, formal proof or verification code."
+type: software
+title: "Odd-size inversions and arc connectivity in tournaments"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+    website: "https://github.com/zianyan233"
+version: "1.0.0"
+license: MIT
+abstract: "A tournament of order six with minimum underlying cut five cannot be made 2-arc-strong by triple inversions. This answers MFCS 2026 Question 17 of Hörsch and Picasarri-Arrieta. The preprint also proves an exact feasibility criterion at order 2k+2 and a sharp sufficient order bound for tournaments with odd inversion size."
+keywords:
+  - tournaments
+  - arc connectivity
+  - inversions
+  - Lean 4
+preferred-citation:
+  type: generic
+  title: "Odd-size inversions and arc connectivity in tournaments"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  version: "1.0.0"
+  notes: "Independent preprint addressing MFCS 2026 Question 17, DOI 10.4230/LIPIcs.MFCS.2026.52."
