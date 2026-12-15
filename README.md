@@ -1,5 +1,7 @@
 # Odd-size inversions and arc connectivity in tournaments
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25222208.svg)](https://doi.org/10.5281/zenodo.25222208) · [Version 1.0.0](https://github.com/zianyan233/tournament-inversions-arc-connectivity/releases/tag/v1.0.0)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent preprint
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/TripleInversions.lean) · [Exact check](verification/verify.py) · [Reproduction](STATUS.md) · [Citation](CITATION.cff)

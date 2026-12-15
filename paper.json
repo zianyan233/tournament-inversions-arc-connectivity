@@ -20,5 +20,7 @@
   ],
   "abstract": "A six-vertex tournament answers Question 17 affirmatively: its underlying minimum cut is five and there is no 2-obstruction, but triple inversions cannot make it 2-arc-strong. The paper also proves an exact score-parity criterion at order 2k+2 and a threshold at 2k+3 for odd-size inversions within the class of tournaments.",
   "verification": "Lean 4.33.1 checks the six-vertex existential answer. The more general tournament-order theorem has a mathematical proof, not an end-to-end Lean verification.",
-  "aiDisclosure": "AI assisted research, drafting, formalization and independent internal verification; this is not external peer review."
+  "aiDisclosure": "AI assisted research, drafting, formalization and independent internal verification; this is not external peer review.",
+  "doi": "10.5281/zenodo.25222208",
+  "zenodoDoi": "10.5281/zenodo.25222208"
 }
